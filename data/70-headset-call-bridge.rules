@@ -1,0 +1,10 @@
+# Give the logged-in user access to hidraw nodes of common USB telephony headsets.
+# headset-call-bridge only drives devices whose report descriptor has a
+# Telephony (0x0B) top-level collection, so listing whole vendors is safe.
+#
+# 0b0e Jabra/GN, 1395 EPOS/Sennheiser, 047f Poly/Plantronics, 6993 Yealink.
+# Tested so far: 0b0e:1016 Jabra PRO 930.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b0e", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1395", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="047f", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="6993", TAG+="uaccess"

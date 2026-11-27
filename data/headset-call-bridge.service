@@ -1,0 +1,14 @@
+[Unit]
+Description=Bridge USB HID telephony headsets to Teams for Linux
+Documentation=https://github.com/IsmaelMartinez/teams-for-linux/blob/main/docs-site/docs/development/dbus-control.md
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m headset_call_bridge run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
