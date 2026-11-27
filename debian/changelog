@@ -1,0 +1,6 @@
+headset-call-bridge (0.1.0) unstable; urgency=medium
+
+  * Initial release.
+  * Tested with Jabra PRO 930 (0b0e:1016) and Teams for Linux 2.32.
+
+ -- gfrhd <107880273+gfrhd@users.noreply.github.com>  Fri, 27 Nov 2026 23:45:00 +0100

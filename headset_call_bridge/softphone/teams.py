@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+from pathlib import Path
 from typing import Callable
 
 import dbus
@@ -13,6 +14,21 @@ log = logging.getLogger(__name__)
 DEFAULT_BUS_NAME = "com.github.IsmaelMartinez.teams_for_linux"
 OBJECT_PATH = "/com/github/IsmaelMartinez/teams_for_linux"
 INTERFACE = "com.github.IsmaelMartinez.teams_for_linux.Control"
+
+
+def check_config() -> None:
+    """Warn when Teams for Linux is configured but its D-Bus control is off."""
+    path = Path.home() / ".config" / "teams-for-linux" / "config.json"
+    try:
+        cfg = json.loads(path.read_text())
+    except FileNotFoundError:
+        return
+    except (OSError, ValueError) as e:
+        log.warning("%s nicht lesbar: %s", path, e)
+        return
+    if not (cfg.get("dbusControl") or {}).get("enabled"):
+        log.warning('D-Bus-Steuerung in Teams for Linux ist aus. In %s '
+                    '"dbusControl": {"enabled": true} ergänzen und Teams neu starten.', path)
 
 
 class TeamsSoftphone:
@@ -29,6 +45,7 @@ class TeamsSoftphone:
         self.dry_run = dry_run
         self.state = {"incoming": False, "in_call": False, "mic": "unknown"}
         self.available = False
+        check_config()
         for sig in ("StateChanged", "IncomingCallChanged", "InCallChanged", "MicrophoneControlChanged"):
             bus.add_signal_receiver(self._make_handler(sig), signal_name=sig,
                                     dbus_interface=INTERFACE, path=OBJECT_PATH,

@@ -1,0 +1,26 @@
+Source: headset-call-bridge
+Section: utils
+Priority: optional
+Maintainer: gfrhd <107880273+gfrhd@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/gfrhd/headset-call-bridge
+
+Package: headset-call-bridge
+Architecture: all
+Depends: ${misc:Depends}, python3 (>= 3.10), python3-dbus, python3-gi
+Suggests: teams-for-linux
+Description: bridge USB HID telephony headsets to Teams for Linux
+ Makes the call controls of USB telephony headsets (DECT bases, USB
+ dongles, wired USB headsets) work with Teams for Linux via its D-Bus
+ control API:
+  - incoming call rings / wakes the headset
+  - lift or press the call button to answer, hang up with the headset
+  - headset mute button mutes Teams, mute LED follows
+  - lifting the headset without a call keeps the radio link open
+ .
+ The device's HID report descriptor is parsed, so any headset using the
+ standard Telephony and LED usage pages is supported. Ships a systemd
+ user service (enabled for all users) and a udev rule granting the
+ logged-in user access to the headset's hidraw node.

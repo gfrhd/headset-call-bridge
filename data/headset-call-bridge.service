@@ -6,7 +6,7 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 -m headset_call_bridge run
+ExecStart=/usr/bin/headset-call-bridge run
 Restart=on-failure
 RestartSec=5
 

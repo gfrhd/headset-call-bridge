@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ] && command -v udevadm >/dev/null 2>&1; then
+    # Apply the uaccess rule to headsets that are already plugged in.
+    udevadm control --reload-rules || true
+    udevadm trigger --subsystem-match=hidraw --action=change || true
+fi
+
+#DEBHELPER#
+
+exit 0
