@@ -1,2 +1,3 @@
 headset_call_bridge usr/lib/python3/dist-packages/
 data/headset-call-bridge usr/bin/
+data/70-headset-call-bridge.hwdb usr/lib/udev/hwdb.d/

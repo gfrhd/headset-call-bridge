@@ -1,10 +1,22 @@
-# Give the logged-in user access to hidraw nodes of common USB telephony headsets.
-# headset-call-bridge only drives devices whose report descriptor has a
-# Telephony (0x0B) top-level collection, so listing whole vendors is safe.
+# headset-call-bridge: udev rules for USB HID telephony headsets.
+# The bridge only drives devices whose report descriptor has a Telephony
+# (0x0B) top-level collection, so listing whole vendors is safe.
 #
 # 0b0e Jabra/GN, 1395 EPOS/Sennheiser, 047f Poly/Plantronics, 6993 Yealink.
 # Tested so far: 0b0e:1016 Jabra PRO 930.
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b0e", TAG+="uaccess"
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1395", TAG+="uaccess"
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="047f", TAG+="uaccess"
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="6993", TAG+="uaccess"
+
+# 1. Give the logged-in user access to the headset's hidraw node.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b0e", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1395", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="047f", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="6993", TAG+="uaccess"
+
+# 2. The kernel exposes the headset's Mute LED as input LED with the
+#    "audio-mute" trigger. Every change of the system speaker mute then makes
+#    the kernel send the telephony output report on its own - with Off-Hook
+#    and Ring cleared, which drops an active call link or stops ringing.
+#    The bridge owns these LEDs, so detach them from the trigger.
+SUBSYSTEM=="leds", KERNEL=="input*::mute", ATTRS{idVendor}=="0b0e", ATTR{trigger}="none"
+SUBSYSTEM=="leds", KERNEL=="input*::mute", ATTRS{idVendor}=="1395", ATTR{trigger}="none"
+SUBSYSTEM=="leds", KERNEL=="input*::mute", ATTRS{idVendor}=="047f", ATTR{trigger}="none"
+SUBSYSTEM=="leds", KERNEL=="input*::mute", ATTRS{idVendor}=="6993", ATTR{trigger}="none"

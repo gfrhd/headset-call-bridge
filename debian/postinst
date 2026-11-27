@@ -1,10 +1,18 @@
 #!/bin/sh
 set -e
 
-if [ "$1" = "configure" ] && command -v udevadm >/dev/null 2>&1; then
-    # Apply the uaccess rule to headsets that are already plugged in.
-    udevadm control --reload-rules || true
-    udevadm trigger --subsystem-match=hidraw --action=change || true
+if [ "$1" = "configure" ]; then
+    # Compile the keymap fix and apply udev rules to headsets that are
+    # already plugged in (hidraw access, input keymap, mute LED trigger).
+    if command -v systemd-hwdb >/dev/null 2>&1; then
+        systemd-hwdb update || true
+    fi
+    if command -v udevadm >/dev/null 2>&1; then
+        udevadm control --reload || true
+        udevadm trigger --action=change \
+            --subsystem-match=hidraw --subsystem-match=input \
+            --subsystem-match=leds || true
+    fi
 fi
 
 #DEBHELPER#

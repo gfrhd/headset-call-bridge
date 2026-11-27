@@ -1,0 +1,14 @@
+# headset-call-bridge: keymap fixes for USB HID telephony headsets.
+#
+# The kernel maps the Telephony "Phone Mute" usage (0x0B002F) to KEY_MICMUTE.
+# Desktops bind that key to "mute system microphone", so every press of the
+# headset's mute button would toggle the system microphone in addition to the
+# softphone - and the two drift apart as soon as mute is changed in the
+# softphone UI. headset-call-bridge handles this button, so disable the key.
+#
+# Match: USB (b0003), vendor, any product.
+evdev:input:b0003v0B0E*
+evdev:input:b0003v1395*
+evdev:input:b0003v047F*
+evdev:input:b0003v6993*
+ KEYBOARD_KEY_b002f=reserved
