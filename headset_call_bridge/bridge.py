@@ -320,11 +320,37 @@ class Bridge:
                   mute=self.in_call and self.mute)
 
 
+NOTIFY_DELAY_SECONDS = 20     # give the desktop's notification daemon time to start
+
+
+def notify_config_problems(bridge: "Bridge") -> bool:
+    """Show one desktop notification when Teams' D-Bus control is off."""
+    bad = getattr(bridge.phone, "config_problems", None)
+    if not bad:
+        return False
+    body = ("Die Headset-Tasten funktionieren erst, wenn die D-Bus-Steuerung "
+            "in Teams for Linux eingeschaltet ist.\n\n"
+            "Im Terminal ausführen: headset-call-bridge setup\n"
+            "Danach Teams neu starten.")
+    try:
+        bus = dbus.SessionBus()
+        obj = bus.get_object("org.freedesktop.Notifications", "/org/freedesktop/Notifications")
+        dbus.Interface(obj, "org.freedesktop.Notifications").Notify(
+            "headset-call-bridge", dbus.UInt32(0), "audio-headset",
+            "Headset: Teams-Steuerung ist aus", body,
+            dbus.Array([], signature="s"), dbus.Dictionary({}, signature="sv"),
+            dbus.Int32(0))
+    except dbus.DBusException as e:
+        log.warning("Desktop-Benachrichtigung nicht möglich: %s", e.get_dbus_message())
+    return False
+
+
 def run_bridge(device: str | None, dry_run: bool, idle_lift: str,
                follow_softphone_mute: bool, bus_name: str | None) -> int:
     dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
     loop = GLib.MainLoop()
     bridge = Bridge(device, dry_run, idle_lift, follow_softphone_mute, bus_name)
+    GLib.timeout_add_seconds(NOTIFY_DELAY_SECONDS, notify_config_problems, bridge)
     if bridge.connect():
         log.info("Noch kein HID-Telefoniegerät gefunden, warte …")
         GLib.timeout_add_seconds(RECONNECT_SECONDS, bridge.connect)

@@ -31,6 +31,10 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--bus-name", default=None,
                      help="Teams for Linux D-Bus name (config: dbusControl.busName)")
 
+    st = sub.add_parser("setup", help="enable D-Bus control in your Teams for Linux config")
+    st.add_argument("--variant", choices=["native", "flatpak", "snap"],
+                    help="only this Teams variant (default: all installed)")
+
     sub.add_parser("list", help="list HID telephony devices and their fields")
     pr = sub.add_parser("probe", help="pulse ring/off-hook/mute and print button events")
     pr.add_argument("--seconds", type=int, default=45)
@@ -40,6 +44,9 @@ def main(argv: list[str] | None = None) -> int:
                         format="%(asctime)s.%(msecs)03d %(levelname)s %(name)s: %(message)s",
                         datefmt="%H:%M:%S", stream=sys.stdout)
 
+    if args.cmd == "setup":
+        from .setup import run_setup
+        return run_setup(args.variant)
     if args.cmd == "list":
         from .probe import list_devices
         return list_devices()
