@@ -1,0 +1,9 @@
+# Keep the GitHub Actions used by the build workflow up to date.
+# The Python code has no pip dependencies (python3-dbus/python3-gi come from
+# the distribution), so only the "github-actions" ecosystem is checked.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
