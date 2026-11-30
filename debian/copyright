@@ -3,7 +3,7 @@ Upstream-Name: headset-call-bridge
 Source: https://github.com/gfrhd/headset-call-bridge
 
 Files: *
-Copyright: 2026 headset-call-bridge contributors
+Copyright: 2026 gfrhd
 License: Expat
  Permission is hereby granted, free of charge, to any person obtaining a copy
  of this software and associated documentation files (the "Software"), to deal
