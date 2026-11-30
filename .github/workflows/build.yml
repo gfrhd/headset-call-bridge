@@ -19,7 +19,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends debhelper dpkg-dev lintian python3
+          sudo apt-get install -y --no-install-recommends build-essential debhelper dpkg-dev lintian python3
 
       - name: Tag matches debian/changelog
         if: startsWith(github.ref, 'refs/tags/v')
