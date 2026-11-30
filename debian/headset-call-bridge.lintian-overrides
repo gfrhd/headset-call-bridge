@@ -1,0 +1,5 @@
+# The bridge is a systemd *user* service. After an upgrade it has to be
+# reloaded/restarted in every running user session (systemctl --user
+# --machine=USER@); deb-systemd-invoke cannot address other users' managers.
+headset-call-bridge: maintainer-script-calls-systemctl [postinst:*]
+headset-call-bridge: maintainer-script-calls-systemctl [prerm:*]

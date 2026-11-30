@@ -1,6 +1,16 @@
 #!/bin/sh
 set -e
 
+# Run a systemctl command in the user manager of every logged-in user.
+for_user_managers() {
+    command -v loginctl >/dev/null 2>&1 || return 0
+    [ -d /run/systemd/system ] || return 0
+    loginctl list-users --no-legend 2>/dev/null | while read -r _uid user _rest; do
+        [ -n "$user" ] || continue
+        systemctl --user --machine="$user@" "$@" >/dev/null 2>&1 || true
+    done
+}
+
 if [ "$1" = "configure" ]; then
     # Compile the keymap fix and apply udev rules to headsets that are
     # already plugged in (hidraw access, input keymap, mute LED trigger).
@@ -16,5 +26,16 @@ if [ "$1" = "configure" ]; then
 fi
 
 #DEBHELPER#
+
+if [ "$1" = "configure" ] && [ -z "${DPKG_ROOT:-}" ]; then
+    # Running bridges still execute the old code: reload the user managers
+    # (new unit file) and (re)start the service in every running session.
+    for_user_managers daemon-reload
+    if [ -z "$2" ]; then
+        for_user_managers start headset-call-bridge.service     # fresh install
+    else
+        for_user_managers try-restart headset-call-bridge.service  # upgrade
+    fi
+fi
 
 exit 0
