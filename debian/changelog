@@ -1,3 +1,11 @@
+headset-call-bridge (0.2.1) unstable; urgency=medium
+
+  * Publish a signed apt repository on GitHub Pages
+    (https://gfrhd.github.io/headset-call-bridge).
+  * Build-Depends: add python3-dbus and python3-gi (needed by the tests).
+
+ -- gfrhd <107880273+gfrhd@users.noreply.github.com>  Mon, 30 Nov 2026 10:24:39 +0100
+
 headset-call-bridge (0.2.0) unstable; urgency=medium
 
   * New "setup" command: enables dbusControl in the Teams for Linux config

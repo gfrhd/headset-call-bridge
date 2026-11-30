@@ -14,10 +14,21 @@ headsets without a USB dongle are not HID telephony devices and are not covered.
 
 ## Install
 
+From the apt repository (Debian, Ubuntu, Linux Mint; updates come with `apt upgrade`):
+
 ```bash
-sudo apt install ./headset-call-bridge_<version>_all.deb
+sudo curl -fsSLo /etc/apt/keyrings/headset-call-bridge.asc https://gfrhd.github.io/headset-call-bridge/key.asc
+echo "deb [signed-by=/etc/apt/keyrings/headset-call-bridge.asc] https://gfrhd.github.io/headset-call-bridge stable main" | sudo tee /etc/apt/sources.list.d/headset-call-bridge.list
+sudo apt update
+sudo apt install headset-call-bridge
 headset-call-bridge setup      # once per user: enables Teams' D-Bus control
 ```
+
+Signing key fingerprint: `39FE 5341 46E9 5DBC CA96  DD2B C98B 3B51 B95C 4AA7`
+(also in [`apt/key.asc`](apt/key.asc)).
+
+Or download the `.deb` from the [releases](https://github.com/gfrhd/headset-call-bridge/releases)
+and install it with `sudo apt install ./headset-call-bridge_<version>_all.deb`.
 
 Then restart Teams for Linux (quit it from the tray as well). The bridge runs
 as a systemd user service and starts with every login; to start it right away
