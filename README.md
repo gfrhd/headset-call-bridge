@@ -72,7 +72,7 @@ python3 -m unittest                 # tests
 
 | Device | VID:PID | Status |
 |---|---|---|
-| Jabra PRO 930 (DECT) | 0b0e:1016 | wake on call, mute, hang up, cradle lift/dock work; answering an incoming call not yet verified |
+| Jabra PRO 930 (DECT) | 0b0e:1016 | fully working: ring on incoming call, answer and hang up with the headset button, mute, cradle lift/dock |
 
 ## License
 
