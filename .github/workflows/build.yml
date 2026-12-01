@@ -110,7 +110,7 @@ jobs:
             scripts/build-apt-repo.sh debs site "$fpr"
           rm -rf "$GNUPGHOME"
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
